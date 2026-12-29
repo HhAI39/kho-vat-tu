@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho vật tư</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7b1e3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kho vật tư">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:Arial,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#fb{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:12px;padding:4px;background:#f3f4f6;color:#6b7280;display:none}
+#fb a{color:#7b1e3a}
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbyW1tNbRB1baZS81xq9QPG7cbM5tW0ZoYJZZGA7oOO_rXHaCsfPLkwc44YAxmHp9Ag/exec" allow="camera; microphone; clipboard-read; clipboard-write; web-share; fullscreen" title="Kho vật tư"></iframe>
+<div id="fb">Nếu trang trắng quá lâu, <a href="https://script.google.com/macros/s/AKfycbyW1tNbRB1baZS81xq9QPG7cbM5tW0ZoYJZZGA7oOO_rXHaCsfPLkwc44YAxmHp9Ag/exec">bấm đây để mở trực tiếp</a></div>
+<script>
+// hiện dòng gợi ý nếu sau 12 giây ứng dụng chưa nạp xong (không đọc được bên trong, chỉ gợi ý)
+var t=setTimeout(function(){document.getElementById('fb').style.display='block'},12000);
+document.getElementById('app').addEventListener('load',function(){clearTimeout(t);setTimeout(function(){document.getElementById('fb').style.display='none'},500)});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
